@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void	push_b(t_stack_node **from_stack, t_stack_node **to_stack)
+void	push_bonus(t_stack_node **from_stack, t_stack_node **to_stack)
 {
 	t_stack_node	*temp;
 
@@ -25,14 +25,14 @@ void	push_b(t_stack_node **from_stack, t_stack_node **to_stack)
 	}
 }
 
-void	push_a_b(t_stack_node **stack_a, t_stack_node **stack_b)
+void	push_a_bonus(t_stack_node **stack_a, t_stack_node **stack_b)
 {
-	push_b(stack_b, stack_a);
+	push_bonus(stack_b, stack_a);
 
 }
 
-void	push_b_b(t_stack_node **stack_a, t_stack_node **stack_b)
+void	push_b_bonus(t_stack_node **stack_a, t_stack_node **stack_b)
 {
-	push_b(stack_a, stack_b);
+	push_bonus(stack_a, stack_b);
 
 }

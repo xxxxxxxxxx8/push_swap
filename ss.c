@@ -12,33 +12,30 @@
 
 #include "push_swap.h"
 
-void	swap_b(t_stack_node **stack)
+void swap_bonus(t_stack_node **stack_b)
 {
-	int	temp;
+    int temp;
 
-	if (*stack && (*stack)->next)
-	{
-		temp = (*stack)->value;
-		(*stack)->value = (*stack)->next->value;
-		(*stack)->next->value = temp;
-	}
+    if (*stack_b && (*stack_b)->next)
+    {
+        temp = (*stack_b)->value;
+        (*stack_b)->value = (*stack_b)->next->value;
+        (*stack_b)->next->value = temp;
+    }
 }
 
-void	swap_a_b(t_stack_node **stack_a)
+void swap_a_bonus(t_stack_node **stack_a)
 {
-swap_b(stack_a);
-
+    swap_bonus(stack_a);
+}
+void	swap_b_bonus(t_stack_node **stack_b)
+{
+	swap_bonus(stack_b);
+	write(1, "sb\n", 3);
 }
 
-void	swap_b_b(t_stack_node **stack_b)
+void swap_both_bonus(t_stack_node **stack_a, t_stack_node **stack_b)
 {
-	swap_b(stack_b);
-
-}
-
-void	swap_both_b(t_stack_node **stack_a, t_stack_node **stack_b)
-{
-	swap_b(stack_a);
-	swap_b(stack_b);
-
+    swap_bonus(stack_a);
+    swap_bonus(stack_b);
 }
