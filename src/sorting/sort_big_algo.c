@@ -52,15 +52,16 @@ void	move_to_b(t_stack_node **stack_a, t_stack_node **stack_b)
 		}
 		else if (head->index <= i + chunk_size)
 		{
+		if (*stack_a && head->index > i + chunk_size)	
+			reverse_rotate_both(stack_a,stack_b);
+			else
 			push_b(stack_a, stack_b);
 			rotate_b(stack_b);
 			i++;
 		}
 		else
 		{
-			if (*stack_a && (*stack_a)->index > i + chunk_size && *stack_b)
-                rotate_both(stack_a, stack_b); 
-			else
+		
 			rotate_a(stack_a);
 		}
 	}

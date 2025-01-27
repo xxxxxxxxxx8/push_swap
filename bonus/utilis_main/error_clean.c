@@ -1,18 +1,9 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   error_clean.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: 0xC1ph3rX <marvin@42.fr>                   +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/10 04:04:03 by 0xC1ph3rX         #+#    #+#             */
-/*   Updated: 2025/01/10 04:04:07 by 0xC1ph3rX        ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 #include "../../include/push_swap_bonus.h"
 
-void	exit_error(void)
+void	exit_error(t_stack_node **stack_a, t_stack_node **stack_b)
 {
+	free_stack(stack_a);
+	free_stack(stack_b);
 	write(2, "Error\n", 6);
 	exit(1);
 }

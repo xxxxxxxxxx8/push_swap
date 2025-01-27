@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: 0xC1ph3rX <marvin@42.fr>                   +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/10 04:03:42 by 0xC1ph3rX         #+#    #+#             */
-/*   Updated: 2025/01/11 12:18:53 by 0xC1ph3rX        ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "../include/push_swap_bonus.h"
 
 int	is_sorted_bonus(t_stack_node **stack_a)
@@ -26,8 +14,7 @@ int	is_sorted_bonus(t_stack_node **stack_a)
 	return (1);
 }
 
-void	checking_moves(t_stack_node **stack_a, t_stack_node **stack_b,
-		char *line)
+int	checking_moves(t_stack_node **stack_a, t_stack_node **stack_b, char *line)
 {
 	if (ft_strcmp(line, "pb\n"))
 		push_b(stack_a, stack_b);
@@ -52,34 +39,39 @@ void	checking_moves(t_stack_node **stack_a, t_stack_node **stack_b,
 	else if (ft_strcmp(line, "rrr\n"))
 		reverse_rotate_both(stack_a, stack_b);
 	else
-		exit_error();
+		return (1); // Invalid command
+	return (0); // Valid command
 }
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
-    t_stack_node *stack_a;
-    t_stack_node *stack_b;
-    char *line;
+	t_stack_node	*stack_a;
+	t_stack_node	*stack_b;
+	char			*line;
 
-    stack_a = NULL;
-    stack_b = NULL;
-    if (argc < 2)
-        return (0);
-    handle_input(&stack_a, argv, argc);
-    line = get_next_line(0);
-    while (line)
-    {
-        checking_moves(&stack_a, &stack_b, line);
-        free(line);
-        line = get_next_line(0);
-    }
-    if (is_sorted_bonus(&stack_a) && lst_size(stack_b) == 0)
-        ft_putstr_fd("OK\n", 1);
-    else
-        ft_putstr_fd("KO\n", 1);
-
-    // Free stacks before exiting
-    free_stack(&stack_a);
-    free_stack(&stack_b);
-    return (0);
+	stack_a = NULL;
+	stack_b = NULL;
+	if (argc < 2)
+		return (0); // No arguments provided
+	handle_input(&stack_a, argv, argc); // Parse input and build stack_a
+	line = get_next_line(0); // Read first command from stdin
+	while (line)
+	{
+		if (checking_moves(&stack_a, &stack_b, line)) // Check if command is valid
+		{
+			free(line); // Free the invalid command line
+			exit_error(&stack_a, &stack_b); // Exit with error
+		}
+		free(line); // Free the valid command line
+		line = get_next_line(0); // Read next command from stdin
+	}
+	// Check if stack_a is sorted and stack_b is empty
+	if (is_sorted_bonus(&stack_a) && lst_size(stack_b) == 0)
+		ft_putstr_fd("OK\n", 1); // Output "OK" if sorted
+	else
+		ft_putstr_fd("KO\n", 1); // Output "KO" if not sorted
+	// Free remaining memory
+	free_stack(&stack_a);
+	free_stack(&stack_b);
+	return (0);
 }
