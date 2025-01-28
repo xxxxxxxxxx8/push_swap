@@ -6,34 +6,36 @@
 /*   By: 0xC1ph3rX <marvin@42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/10 04:04:51 by 0xC1ph3rX         #+#    #+#             */
-/*   Updated: 2025/01/10 04:04:52 by 0xC1ph3rX        ###   ########.fr       */
+/*   Updated: 2025/01/28 11:38:58 by 0xC1ph3rX        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int ft_sqrt(int size)
+static int	ft_sqrt(int size)
 {
-	if (size < 0 )
-		return (0);
-	int i;
-	i = 0;
+	int	i;
 
-	while( i * i <=  size)
+	if (size < 0)
+		return (0);
+	i = 0;
+	while (i * i <= size)
 	{
 		i++;
 	}
 	return (i - 1);
 }
 
-static int  static_chunk(int size)
+static int	static_chunk(int size)
 {
-	if(size <= 10)
-		return 1;
-	int a ;
+	int	a;
+
+	if (size <= 10)
+		return (1);
 	a = ft_sqrt(size);
 	return (a);
 }
+
 void	move_to_b(t_stack_node **stack_a, t_stack_node **stack_b)
 {
 	int				i;
@@ -52,22 +54,19 @@ void	move_to_b(t_stack_node **stack_a, t_stack_node **stack_b)
 		}
 		else if (head->index <= i + chunk_size)
 		{
-		if (*stack_a && head->index > i + chunk_size)	
-			reverse_rotate_both(stack_a,stack_b);
+			if (*stack_a && head->index > i + chunk_size)
+				reverse_rotate_both(stack_a, stack_b);
 			else
-			push_b(stack_a, stack_b);
+				push_b(stack_a, stack_b);
 			rotate_b(stack_b);
 			i++;
 		}
 		else
 		{
-		
 			rotate_a(stack_a);
 		}
 	}
 }
-
-
 
 void	move_b_to_a(t_stack_node **stack_a, t_stack_node **stack_b)
 {

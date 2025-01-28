@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   help_function.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: 0xC1ph3rX <marvin@42.fr>                   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/27 23:11:09 by 0xC1ph3rX         #+#    #+#             */
+/*   Updated: 2025/01/28 11:35:28 by 0xC1ph3rX        ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 t_stack_node	*big_node_of_stack(t_stack_node **stack)
@@ -31,4 +43,14 @@ int	pos_node(t_stack_node **stack, t_stack_node *target)
 		position++;
 	}
 	return (-1);
+}
+void	add_to_stack(t_stack_node **stack, int value)
+{
+	t_stack_node *new_node;
+
+	new_node = new_element(value);
+	if (!new_node)
+		exit_error(stack);
+	new_node->next = *stack;
+	*stack = new_node;
 }

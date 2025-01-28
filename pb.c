@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   pb.c                                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: 0xC1ph3rX <marvin@42.fr>                   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/27 23:12:27 by 0xC1ph3rX         #+#    #+#             */
+/*   Updated: 2025/01/27 23:12:28 by 0xC1ph3rX        ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	push_bonus(t_stack_node **from_stack, t_stack_node **to_stack)
@@ -16,11 +28,9 @@ void	push_bonus(t_stack_node **from_stack, t_stack_node **to_stack)
 void	push_a_bonus(t_stack_node **stack_a, t_stack_node **stack_b)
 {
 	push_bonus(stack_b, stack_a);
-
 }
 
 void	push_b_bonus(t_stack_node **stack_a, t_stack_node **stack_b)
 {
 	push_bonus(stack_a, stack_b);
-
 }

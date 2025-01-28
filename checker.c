@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   checker.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: 0xC1ph3rX <marvin@42.fr>                   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/27 23:13:08 by 0xC1ph3rX         #+#    #+#             */
+/*   Updated: 2025/01/27 23:13:09 by 0xC1ph3rX        ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "push_swap.h"
 
@@ -53,23 +64,23 @@ int	main(int argc, char **argv)
 	stack_a = NULL;
 	stack_b = NULL;
 	if (argc < 2)
-		return (0); 
-	handle_input(&stack_a, argv, argc); 
+		return (0);
+	handle_input(&stack_a, argv, argc);
 	line = get_next_line(0);
 	while (line)
 	{
 		if (checking_moves(&stack_a, &stack_b, line))
 		{
 			free(line);
-			exit_error(&stack_a); 
+			exit_error(&stack_a);
 		}
-		free(line); 
+		free(line);
 		line = get_next_line(0);
 	}
 	if (is_sorted_bonus(&stack_a) && lst_size(stack_b) == 0)
-		ft_putstr_fd("OK\n", 1); 
+		ft_putstr_fd("OK\n", 1);
 	else
-		ft_putstr_fd("KO\n", 1); 
+		ft_putstr_fd("KO\n", 1);
 	free_stack(&stack_a);
 	free_stack(&stack_b);
 	return (0);
