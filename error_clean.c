@@ -6,7 +6,7 @@
 /*   By: 0xC1ph3rX <marvin@42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 23:12:57 by 0xC1ph3rX         #+#    #+#             */
-/*   Updated: 2025/01/28 11:38:34 by 0xC1ph3rX        ###   ########.fr       */
+/*   Updated: 2025/01/28 11:58:16 by 0xC1ph3rX        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ void	free_split(char **split)
 	free(split);
 }
 
-static void	*free_all(char **arr, size_t size)
+void	*free_all(char **arr, size_t size)
 {
 	size_t	i;
 

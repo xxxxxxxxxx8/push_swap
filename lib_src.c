@@ -6,7 +6,7 @@
 /*   By: 0xC1ph3rX <marvin@42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 23:12:34 by 0xC1ph3rX         #+#    #+#             */
-/*   Updated: 2025/01/28 11:50:57 by 0xC1ph3rX        ###   ########.fr       */
+/*   Updated: 2025/01/28 11:58:39 by 0xC1ph3rX        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ int	has_space(const char *str)
 	return (0);
 }
 
-static int	ft_sqrt(int size)
+int	ft_sqrt(int size)
 {
 	int	i;
 
@@ -63,7 +63,7 @@ static int	ft_sqrt(int size)
 	return (i - 1);
 }
 
-static int	static_chunk(int size)
+int	static_chunk(int size)
 {
 	int	a;
 
