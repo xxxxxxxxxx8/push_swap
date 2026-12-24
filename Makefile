@@ -30,7 +30,7 @@ $(NAME): $(OBJS_PUSH_SWAP) $(OBJS_COMMON)
 	$(CC) $(CFLAGS) $(OBJS_PUSH_SWAP) $(OBJS_COMMON) -o $(NAME)
 	@echo "$(GREEN)[Push_swap compiled successfully!]$(RESET)"
 
-BONUS: display_banner_bonus $(BONUS_NAME)
+bonus: display_banner_bonus $(BONUS_NAME)
 
 $(BONUS_NAME): $(OBJS_CHECKER) $(OBJS_COMMON)
 	$(CC) $(CFLAGS) $(OBJS_CHECKER) $(OBJS_COMMON) -o $(BONUS_NAME)
