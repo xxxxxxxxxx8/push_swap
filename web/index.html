@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>push_swap, watch it sort</title>
+  <meta name="description" content="A C program sorts numbers with two piles and eleven moves. Watch every move in your browser.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><g stroke-width='3' stroke-linecap='round'><path stroke='%23b46bff' d='M7 3h2'/><path stroke='%2322b8a6' d='M5 8h6'/><path stroke='%23ff8a3d' d='M2.5 13h11'/></g></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="play.js"></script>
+</head>
+<body>
+  <header>
+    <h1>push_swap</h1>
+    <p>A C program sorts these numbers with two piles and eleven moves. Nothing else is allowed.</p>
+    <a href="https://github.com/xxxxxxxxxx8/push_swap">Read the code</a>
+  </header>
+  <canvas role="img" aria-label="Two piles of coloured bars. The longer the bar, the bigger the number."></canvas>
+  <form id="player">
+    <button id="play" type="button">Pause</button>
+    <input id="at" type="range" min="0" value="0" aria-label="Go to a move">
+    <output id="now"></output>
+  </form>
+  <div id="numbers">
+    <form id="random">
+      <label>How many numbers <input id="count" type="range" min="2" max="500" value="100"></label>
+      <output>100</output>
+      <button>New numbers</button>
+    </form>
+    <form id="own">
+      <label>Or type your own <input id="list" placeholder="42 -7 1337 0" autocomplete="off" inputmode="text"></label>
+      <button>Sort these</button>
+    </form>
+  </div>
+  <dl>
+    <div><dt>sa sb ss</dt><dd>swap the top two numbers of a pile, or of both</dd></div>
+    <div><dt>pa pb</dt><dd>push the top number over to the other pile</dd></div>
+    <div><dt>ra rb rr</dt><dd>move the top number to the bottom</dd></div>
+    <div><dt>rra rrb rrr</dt><dd>bring the bottom number back to the top</dd></div>
+  </dl>
+</body>
+</html>
