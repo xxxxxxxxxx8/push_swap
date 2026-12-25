@@ -77,8 +77,9 @@ function goTo(target) {
   find('at').value = at;
   find('now').innerHTML = at
     ? `<b>${moves[at - 1]}</b> move ${at} of ${moves.length}`
-    : `${moves.length} ${moves.length === 1 ? 'move' : 'moves'} to go`;
-  find('play').textContent = at === moves.length ? 'Again' : playing ? 'Pause' : 'Play';
+    : moves.length ? `${moves.length} ${moves.length === 1 ? 'move' : 'moves'} to go` : 'Already sorted, no move needed';
+  find('play').textContent = at && at === moves.length ? 'Again' : playing && moves.length ? 'Pause' : 'Play';
+  find('play').disabled = find('at').disabled = !moves.length;
   draw();
 }
 
@@ -113,12 +114,28 @@ function draw() {
   }
 }
 
+// The program only says Error. This tells which of its rules the list breaks.
+function explain(list) {
+  const words = list.trim().split(/\s+/);
+  const short = word => word.length > 24 ? `${word.slice(0, 23)}…` : word;
+  const odd = words.find(word => !/^[+-]?\d+$/.test(word));
+  if (odd) return `“${short(odd)}” is not a whole number. Put only spaces between the numbers.`;
+  const far = words.find(word => Number(word) > 2147483647 || Number(word) < -2147483648);
+  if (far) return `${short(far)} is out of range. The program takes -2147483648 to 2147483647.`;
+  const twice = words.find((word, i) => words.findIndex(other => Number(other) === Number(word)) < i);
+  return `${short(twice)} is there twice. The program takes every number only once.`;
+}
+
+// The line next to the player changes with every move, so errors have a line of their own.
+function complain(text) {
+  find('wrong').textContent = text;
+  find('list').setAttribute('aria-invalid', text !== '');
+}
+
 async function sort(args) {
   const { moves: found, error } = await pushSwap(args);
-  if (error) {
-    find('now').textContent = 'The program says: Error. It takes different whole numbers, and nothing else.';
-    return;
-  }
+  if (error) return complain(explain(args.join(' ')));
+  complain('');
   const values = args.join(' ').trim().split(/\s+/).map(Number);
   const order = [...values].sort((x, y) => x - y);
   start = values.map(value => order.indexOf(value));
@@ -168,7 +185,8 @@ find('random').addEventListener('submit', event => {
 });
 find('own').addEventListener('submit', event => {
   event.preventDefault();
-  sort([find('list').value]);
+  if (find('list').value.trim()) sort([find('list').value]);
+  else complain('Type a few whole numbers first, with spaces between them.');
 });
 find('player').addEventListener('submit', event => event.preventDefault());
 

@@ -28,8 +28,9 @@
       <button>New numbers</button>
     </form>
     <form id="own">
-      <label>Or type your own <input id="list" placeholder="42 -7 1337 0" autocomplete="off" inputmode="text"></label>
+      <label>Or type your own <input id="list" placeholder="42 -7 1337 0" autocomplete="off" inputmode="text" aria-describedby="wrong"></label>
       <button>Sort these</button>
+      <p id="wrong" role="alert"></p>
     </form>
   </div>
   <dl>

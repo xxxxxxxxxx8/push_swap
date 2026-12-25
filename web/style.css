@@ -6,10 +6,11 @@
   --rule: #d3cde0;
   --button: #4b2a91;
   --on-button: #fff;
+  --wrong: #a4133c;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root { --page: #18151f; --ink: #f3f0f9; --soft: #a79fb9; --rule: #38324a; --button: #c8b0ff; --on-button: #1f1433; }
+  :root { --page: #18151f; --ink: #f3f0f9; --soft: #a79fb9; --rule: #38324a; --button: #c8b0ff; --on-button: #1f1433; --wrong: #ffb0c0; }
 }
 
 * { box-sizing: border-box; }
@@ -44,11 +45,14 @@ label { display: flex; align-items: center; gap: .75rem; }
 #random output { min-width: 2.2rem; font-variant-numeric: tabular-nums; }
 
 input[type='range'] { accent-color: var(--button); }
-#own { flex: 1 1 24rem; }
+#own { flex: 1 1 24rem; position: relative; }
 #own label { flex: 1; white-space: nowrap; }
 #list { flex: 1; min-width: 8rem; font: inherit; color: inherit; background: none; border: 0; border-bottom: 2px solid var(--rule); padding: .3rem .1rem; }
+#list[aria-invalid='true'] { border-color: var(--wrong); }
+#wrong { position: absolute; top: 100%; right: 0; margin: .4rem 0 0; padding-left: .75rem; background: var(--page); color: var(--wrong); white-space: nowrap; }
 
 button { font: inherit; font-weight: 600; color: var(--on-button); background: var(--button); border: 0; border-radius: 99rem; padding: .4rem 1.1rem; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
 #play { min-width: 6.5rem; }
 
 :focus-visible { outline: 3px solid var(--button); outline-offset: 3px; }
@@ -59,6 +63,9 @@ dd { margin: 0; }
 
 @media (max-width: 40rem) {
   body { padding: 1rem; }
+  #wrong { position: static; flex-basis: 100%; margin: 0; padding: 0; white-space: normal; }
+  #wrong:empty { display: none; }
+  #own button { order: 1; }
   canvas { height: 46dvh; }
   #player { flex-wrap: wrap; }
   #now { flex-basis: 100%; }
