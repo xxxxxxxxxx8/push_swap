@@ -63,5 +63,6 @@ dd { margin: 0; }
   #player { flex-wrap: wrap; }
   #now { flex-basis: 100%; }
   #own, #random { flex-wrap: wrap; }
-  #own label { flex-basis: 100%; }
+  #own label { flex-basis: 100%; flex-wrap: wrap; }
+  #list { flex-basis: 100%; min-width: 0; }
 }
