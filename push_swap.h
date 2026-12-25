@@ -136,7 +136,7 @@ void					push_to_a(t_stack_node **stack_a,
 							t_stack_node **stack_b, t_stack_node *target);
 
 /* -------------- Additional Helper Functions -------------------------- */
-long					ft_atol(const char *str);
+long long				ft_atol(const char *str);
 int						my_strlen(char **argv);
 int						find_min_position(t_stack_node *stack_a);
 void					move_to_top(t_stack_node **stack, int position);

@@ -33,8 +33,8 @@ void	check_data(t_stack_node *stack_a)
 
 int	create_new_element(char *str, t_stack_node **stack_a)
 {
-	long	value;
-	int		i;
+	long long	value;
+	int			i;
 
 	if (!str || !str[0])
 		return (1);
