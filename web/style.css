@@ -29,7 +29,7 @@ body {
 
 header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.5rem; }
 h1 { margin: 0; font-size: 2rem; line-height: 1.1; letter-spacing: -.02em; }
-header p { margin: 0; flex: 1 1 24rem; color: var(--soft); }
+header p { margin: 0; flex: 1 1 24rem; color: var(--soft); text-wrap: balance; }
 a { color: inherit; text-underline-offset: .2em; }
 
 canvas { display: block; width: 100%; height: max(20rem, 100dvh - 24rem); }
